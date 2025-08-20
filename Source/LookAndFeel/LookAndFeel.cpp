@@ -231,10 +231,10 @@ void VocalSaturatorLookAndFeel::drawLabel(juce::Graphics& g, juce::Label& label)
 
 juce::Font VocalSaturatorLookAndFeel::getKnobFont()
 {
-    return juce::Font(juce::FontOptions(11.0f, juce::Font::bold));
+    return juce::Font(11.0f, juce::Font::bold);
 }
 
 juce::Font VocalSaturatorLookAndFeel::getCustomLabelFont()
 {
-    return juce::Font(juce::FontOptions(12.0f));
+    return juce::Font(12.0f);
 }
