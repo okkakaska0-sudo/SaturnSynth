@@ -9,7 +9,9 @@ Professional vocal saturation plugin with 8 algorithms and oversampling
 
 #pragma once
 
-#include <JuceHeader.h>
+#include <juce_audio_processors/juce_audio_processors.h>
+#include <juce_dsp/juce_dsp.h>
+#include <juce_core/juce_core.h>
 #include "Parameters.h"
 #include "DSP/SaturationProcessor.h"
 

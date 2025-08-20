@@ -9,7 +9,8 @@ Professional knob with label and value display
 
 #pragma once
 
-#include <JuceHeader.h>
+#include <juce_gui_basics/juce_gui_basics.h>
+#include <juce_audio_processors/juce_audio_processors.h>
 
 class KnobComponent : public juce::Component
 {

@@ -9,7 +9,9 @@ Professional dark theme with gold accents, 720x480 size
 
 #pragma once
 
-#include <JuceHeader.h>
+#include <juce_audio_processors/juce_audio_processors.h>
+#include <juce_gui_basics/juce_gui_basics.h>
+#include <juce_graphics/juce_graphics.h>
 #include "PluginProcessor.h"
 #include "LookAndFeel/LookAndFeel.h"
 #include "Components/KnobComponent.h"

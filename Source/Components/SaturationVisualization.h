@@ -9,7 +9,8 @@ Real-time visualization showing input/output waveforms and saturation curves
 
 #pragma once
 
-#include <JuceHeader.h>
+#include <juce_gui_basics/juce_gui_basics.h>
+#include <juce_graphics/juce_graphics.h>
 
 class VocalSaturatorProAudioProcessor;
 

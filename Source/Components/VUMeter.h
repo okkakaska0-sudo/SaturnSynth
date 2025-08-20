@@ -9,7 +9,8 @@ Professional VU meter with smooth animation
 
 #pragma once
 
-#include <JuceHeader.h>
+#include <juce_gui_basics/juce_gui_basics.h>
+#include <juce_graphics/juce_graphics.h>
 
 class VUMeter : public juce::Component,
                 public juce::Timer

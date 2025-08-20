@@ -1,0 +1,97 @@
+Last login: Wed Aug 20 03:50:13 on ttys000
+marselmacevans@iMac-Marsel ~ % cd /Users/marselmacevans/Downloads/SaturnSynth
+./fix_xcode_new_path.sh
+🔧 Updating Xcode path after drive rename...
+===========================================
+Setting Xcode developer directory to new path...
+Password:
+✅ Xcode path updated successfully!
+New developer directory: /Volumes/MarselHard/Xcode/Xcode.app/Contents/Developer
+Accepting Xcode license...
+Testing compilers...
+✅ C compiler found: /usr/bin/clang
+✅ C++ compiler found: /usr/bin/clang++
+
+🎯 Setup complete! Now try building:
+   ./build_mac.sh
+   or
+   ./build_simple.sh
+marselmacevans@iMac-Marsel SaturnSynth % ./build_simple.sh
+🎵 Building VocalSaturator Pro (Simple Mode)...
+==============================================
+Cleaning previous build...
+Configuring with Unix Makefiles (bypassing Xcode generator)...
+-- The C compiler identification is AppleClang 16.0.0.16000026
+-- The CXX compiler identification is AppleClang 16.0.0.16000026
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring juceaide
+-- Building juceaide
+-- Exporting juceaide
+CMake Warning (dev) at JUCE/extras/Build/CMake/JUCEUtils.cmake:695 (add_custom_command):
+  The following keywords are not supported when using
+  add_custom_command(TARGET): DEPENDS.
+
+  Policy CMP0175 is not set: add_custom_command() rejects invalid arguments.
+  Run "cmake --help-policy CMP0175" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  JUCE/extras/Build/CMake/JUCEUtils.cmake:1328 (_juce_configure_bundle)
+  JUCE/extras/Build/CMake/JUCEUtils.cmake:1472 (_juce_link_plugin_wrapper)
+  JUCE/extras/Build/CMake/JUCEUtils.cmake:2031 (_juce_configure_plugin_targets)
+  CMakeLists.txt:30 (juce_add_plugin)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at JUCE/extras/Build/CMake/JUCEUtils.cmake:695 (add_custom_command):
+  The following keywords are not supported when using
+  add_custom_command(TARGET): DEPENDS.
+
+  Policy CMP0175 is not set: add_custom_command() rejects invalid arguments.
+  Run "cmake --help-policy CMP0175" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  JUCE/extras/Build/CMake/JUCEUtils.cmake:1328 (_juce_configure_bundle)
+  JUCE/extras/Build/CMake/JUCEUtils.cmake:1472 (_juce_link_plugin_wrapper)
+  JUCE/extras/Build/CMake/JUCEUtils.cmake:2031 (_juce_configure_plugin_targets)
+  CMakeLists.txt:30 (juce_add_plugin)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (77.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /Users/marselmacevans/Downloads/SaturnSynth/build
+Building VocalSaturator Pro...
+[  2%] Building CXX object CMakeFiles/VocalSaturatorPro.dir/Source/PluginProcessor.cpp.o
+[  4%] Building CXX object CMakeFiles/juce_vst3_helper.dir/JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.mm.o
+[  6%] Building CXX object CMakeFiles/VocalSaturatorPro.dir/Source/PluginEditor.cpp.o
+[  8%] Building CXX object CMakeFiles/VocalSaturatorPro.dir/Source/DSP/SaturationProcessor.cpp.o
+In file included from /Users/marselmacevans/Downloads/SaturnSynth/Source/PluginProcessor.cpp:10:
+/Users/marselmacevans/Downloads/SaturnSynth/Source/PluginProcessor.h:12:10: fatal error: 'JuceHeader.h' file not found
+   12 | #include <JuceHeader.h>
+      |          ^~~~~~~~~~~~~~
+In file included from /Users/marselmacevans/Downloads/SaturnSynth/Source/PluginEditor.cpp:10:
+/Users/marselmacevans/Downloads/SaturnSynth/Source/PluginProcessor.h:12:10: fatal error: 'JuceHeader.h' file not found
+   12 | #include <JuceHeader.h>
+      |          ^~~~~~~~~~~~~~
+1 error generated.
+1make[2]: *** [CMakeFiles/VocalSaturatorPro.dir/Source/PluginEditor.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+ error generated.
+make[2]: *** [CMakeFiles/VocalSaturatorPro.dir/Source/PluginProcessor.cpp.o] Error 1
+make[1]: *** [CMakeFiles/VocalSaturatorPro.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+[ 10%] Linking CXX executable juce_vst3_helper
+[ 10%] Built target juce_vst3_helper
+make: *** [all] Error 2
+❌ Build failed!
+marselmacevans@iMac-Marsel SaturnSynth % 
