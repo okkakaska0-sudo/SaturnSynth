@@ -1,10 +1,10 @@
 #!/bin/bash
 
 # VocalSaturator Pro - Mac Build Script
-# This script builds AU and VST3 plugins for macOS
+# Builds universal binary (Intel + Apple Silicon) VST3 and AU plugins
 
-echo "Building VocalSaturator Pro for macOS..."
-echo "========================================"
+echo "🎵 Building VocalSaturator Pro for Mac..."
+echo "========================================="
 
 # Check if we're on macOS
 if [[ "$OSTYPE" != "darwin"* ]]; then
@@ -13,17 +13,31 @@ if [[ "$OSTYPE" != "darwin"* ]]; then
     echo ""
 fi
 
-# Create build directory
-echo "Creating build directory..."
-mkdir -p build
+# Clean previous build
+echo "Cleaning previous build..."
+rm -rf build
+mkdir build
 cd build
 
-# Configure with CMake
+# Configure with CMake (let CMake find compilers automatically)
 echo "Configuring build with CMake..."
-cmake .. \
+cmake .. -G Xcode \
     -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_OSX_DEPLOYMENT_TARGET=10.15 \
+    -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13 \
     -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"
+
+if [ $? -ne 0 ]; then
+    echo "❌ CMake configuration failed!"
+    echo ""
+    echo "🔧 Try these solutions:"
+    echo "1. Install Xcode Command Line Tools:"
+    echo "   xcode-select --install"
+    echo "2. Reset Xcode developer directory:"
+    echo "   sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer"
+    echo "3. Make sure CMake is installed:"
+    echo "   brew install cmake"
+    exit 1
+fi
 
 # Build the plugin
 echo "Building plugin..."

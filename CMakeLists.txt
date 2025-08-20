@@ -6,14 +6,20 @@ project(VocalSaturatorPro VERSION 1.0.0)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Override JUCE paths configuration to avoid X11 build dependency
-set(JUCE_BUILD_EXTRAS OFF)
-set(JUCE_BUILD_EXAMPLES OFF)
+# Configure for Mac builds
+if(APPLE)
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "Minimum OS X deployment version")
+    set(CMAKE_OSX_ARCHITECTURES "x86_64;arm64" CACHE STRING "Build architectures for Mac")
+endif()
 
-# Add JUCE as subdirectory but skip problematic tools
-add_subdirectory(JUCE EXCLUDE_FROM_ALL)
+# Disable JUCE extras to avoid build issues
+set(JUCE_BUILD_EXTRAS OFF CACHE BOOL "Build JUCE extras")
+set(JUCE_BUILD_EXAMPLES OFF CACHE BOOL "Build JUCE examples")
 
-# Create the audio plugin target
+# Add JUCE framework
+add_subdirectory(JUCE)
+
+# Create the audio plugin
 juce_add_plugin(VocalSaturatorPro
     COMPANY_NAME "AudioDev Studio"
     IS_SYNTH FALSE
@@ -24,16 +30,17 @@ juce_add_plugin(VocalSaturatorPro
     COPY_PLUGIN_AFTER_BUILD TRUE
     PLUGIN_MANUFACTURER_CODE ADEV
     PLUGIN_CODE VcSt
-    FORMATS VST3
+    FORMATS VST3 AU
     PRODUCT_NAME "VocalSaturator Pro"
     BUNDLE_ID com.audiodevstudio.vocalsaturatorpro
     PLUGIN_NAME "VocalSaturator Pro"
     PLUGIN_DESCRIPTION "Professional vocal saturation with 8 algorithms"
     PLUGIN_VERSION "1.0.0"
     VST3_CATEGORIES "Fx" "Distortion"
+    AU_MAIN_TYPE "kAudioUnitType_Effect"
 )
 
-# Source files
+# Add all source files
 target_sources(VocalSaturatorPro
     PRIVATE
         Source/PluginProcessor.cpp
@@ -46,36 +53,6 @@ target_sources(VocalSaturatorPro
         Source/Parameters.h
 )
 
-# Find system X11 libraries and headers
-find_package(PkgConfig QUIET)
-if(PkgConfig_FOUND)
-    pkg_check_modules(X11 x11)
-endif()
-
-# Fallback: manually find X11 in Nix environment
-if(NOT X11_FOUND)
-    # Try to find X11 libraries in nix store
-    execute_process(
-        COMMAND find /nix/store -name "libX11.so*" -type f
-        OUTPUT_VARIABLE X11_LIBS_SEARCH
-        OUTPUT_STRIP_TRAILING_WHITESPACE
-        ERROR_QUIET
-    )
-    
-    if(X11_LIBS_SEARCH)
-        string(REGEX REPLACE "/[^/]*$" "" X11_LIB_DIR ${X11_LIBS_SEARCH})
-        get_filename_component(X11_INCLUDE_PARENT ${X11_LIB_DIR} DIRECTORY)
-        set(X11_INCLUDE_DIR "${X11_INCLUDE_PARENT}/include")
-        
-        if(EXISTS "${X11_INCLUDE_DIR}/X11/Xlib.h")
-            set(X11_INCLUDE_DIRS ${X11_INCLUDE_DIR})
-            set(X11_LIBRARIES "-L${X11_LIB_DIR}" "-lX11")
-            set(X11_FOUND TRUE)
-            message(STATUS "Found X11 manually: ${X11_INCLUDE_DIR}")
-        endif()
-    endif()
-endif()
-
 # Plugin compile definitions
 target_compile_definitions(VocalSaturatorPro
     PUBLIC
@@ -87,12 +64,10 @@ target_compile_definitions(VocalSaturatorPro
         JUCE_STRICT_REFCOUNTEDPOINTER=1
         JUCE_USE_CUSTOM_PLUGIN_STANDALONE_APP=0
         JUCE_MODAL_LOOPS_PERMITTED=0
-        JUCE_JACK=0
-        JUCE_ALSA=1
-        LINUX=1
+        JUCE_COREGRAPHICS_DRAW_ASYNC=1
 )
 
-# Link libraries
+# Link required JUCE modules
 target_link_libraries(VocalSaturatorPro
     PRIVATE
         juce::juce_audio_utils
@@ -115,24 +90,32 @@ target_include_directories(VocalSaturatorPro
         Source
 )
 
-# Add X11 support if found
-if(X11_FOUND)
-    target_include_directories(VocalSaturatorPro PRIVATE ${X11_INCLUDE_DIRS})
-    target_link_libraries(VocalSaturatorPro PRIVATE ${X11_LIBRARIES})
-    message(STATUS "X11 support enabled for VocalSaturatorPro")
+# Mac-specific settings
+if(APPLE)
+    # Set bundle properties for AU and VST3
+    set_target_properties(VocalSaturatorPro PROPERTIES
+        BUNDLE TRUE
+        BUNDLE_EXTENSION "component"
+        MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/JUCE/extras/AudioPluginHost/Source/Info.plist"
+    )
+    
+    # Link Mac frameworks
+    target_link_libraries(VocalSaturatorPro PRIVATE
+        "-framework Accelerate"
+        "-framework AudioToolbox"
+        "-framework AudioUnit"
+        "-framework CoreAudio"
+        "-framework CoreMIDI"
+        "-framework Cocoa"
+        "-framework Carbon"
+        "-framework QuartzCore"
+        "-framework Metal"
+        "-framework MetalKit"
+    )
 endif()
 
-# Add system libraries
-target_link_libraries(VocalSaturatorPro PRIVATE
-    asound
-    pthread
-    rt
-    dl
-    freetype
-)
-
 # Compiler flags
-if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|AppleClang")
     target_compile_options(VocalSaturatorPro PRIVATE
         -Wall
         -Wextra
@@ -141,14 +124,8 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
         -Wno-sign-compare
         -Wno-switch-enum
         -Wno-unused-variable
-        -Wno-unused-but-set-variable
         -Wno-deprecated-declarations
         -Wno-multichar
         -Wno-reorder
     )
 endif()
-
-# Set properties
-set_target_properties(VocalSaturatorPro PROPERTIES
-    POSITION_INDEPENDENT_CODE ON
-)

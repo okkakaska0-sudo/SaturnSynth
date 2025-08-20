@@ -1,0 +1,67 @@
+Last login: Wed Aug 20 03:29:49 on ttys000
+marselmacevans@iMac-Marsel ~ % cd /Users/marselmacevans/Downloads/SaturnSynth
+git submodule update --init --recursive
+
+marselmacevans@iMac-Marsel SaturnSynth % cd /Users/marselmacevans/Downloads/SaturnSynth
+rm -rf build
+mkdir build
+cd build
+cmake .. -G Xcode \
+  -DCMAKE_C_COMPILER="/Volumes/Marsel MacEvans 1tb/Xcode/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang" \
+  -DCMAKE_CXX_COMPILER="/Volumes/Marsel MacEvans 1tb/Xcode/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++"
+cmake --build . --config Release
+
+-- The C compiler identification is AppleClang 16.0.0.16000026
+-- The CXX compiler identification is AppleClang 16.0.0.16000026
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /Volumes/Marsel MacEvans 1tb/Xcode/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /Volumes/Marsel MacEvans 1tb/Xcode/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring juceaide
+CMake Error at JUCE/extras/Build/juceaide/CMakeLists.txt:121 (message):
+  Failed to configure juceaide
+
+  -- The C compiler identification is AppleClang 16.0.0.16000026
+
+  -- The CXX compiler identification is AppleClang 16.0.0.16000026
+
+  CMake Error at CMakeLists.txt:26 (project):
+
+    No CMAKE_C_COMPILER could be found.
+
+
+
+
+
+
+
+  CMake Error at CMakeLists.txt:26 (project):
+
+    No CMAKE_CXX_COMPILER could be found.
+
+
+
+
+
+
+
+  -- Configuring incomplete, errors occurred!
+
+
+
+-- Configuring incomplete, errors occurred!
+Command line invocation:
+    "/Volumes/Marsel MacEvans 1tb/Xcode/Xcode.app/Contents/Developer/usr/bin/xcodebuild" -project VocalSaturatorPro.xcodeproj build -target ALL_BUILD -parallelizeTargets -configuration Release -hideShellScriptEnvironment
+
+User defaults from command line:
+    HideShellScriptEnvironment = YES
+    IDEPackageSupportUseBuiltinSCM = YES
+
+2025-08-20 03:31:52.774 xcodebuild[12621:194231] Writing error result bundle to /var/folders/5w/qs2t4gl96n71z70x6lf2hkwm0000gn/T/ResultBundle_2025-20-08_03-31-0052.xcresult
+x
