@@ -1,6 +1,12 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(VocalSaturatorPro VERSION 1.0.0)
+# Explicitly set compilers for Mac if needed
+if(APPLE AND NOT CMAKE_C_COMPILER)
+    set(CMAKE_C_COMPILER "/usr/bin/clang")
+    set(CMAKE_CXX_COMPILER "/usr/bin/clang++")
+endif()
+
+project(VocalSaturatorPro VERSION 1.0.0 LANGUAGES C CXX)
 
 # Set C++ standard
 set(CMAKE_CXX_STANDARD 17)
