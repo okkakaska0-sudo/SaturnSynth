@@ -1,2 +1,42 @@
+modules = ["cpp"]
 [agent]
 expertMode = true
+
+[nix]
+channel = "stable-25_05"
+packages = ["cmake", "pkg-config", "ninja", "xorg.libX11", "xorg.libXext", "xorg.libXrandr", "xorg.libXinerama", "xorg.libXcursor", "freetype", "alsa-lib", "xorg.libXdmcp"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "JUCE Plugin Build"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "juce_plugin_build"
+
+[[workflows.workflow]]
+name = "JUCE Plugin Build"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "echo \"JUCE C++ Audio Plugin Project - VocalSaturator Pro\" && echo \"==================================================\" && echo \"\" && echo \"This project contains:\" && echo \"- Audio processor with 8 saturation algorithms\" && echo \"- Professional GUI with custom look and feel\" && echo \"- VU meters and saturation visualization\" && echo \"- Oversampling support (2x, 4x, 8x)\" && echo \"- Parameter management system\" && echo \"\" && echo \"Files present:\" && ls -la attached_assets/ && echo \"\" && echo \"Note: This JUCE C++ audio plugin requires:\" && echo \"- JUCE framework installation\" && echo \"- CMake or Projucer for build configuration\" && echo \"- Xcode (for Mac VST3/AU compilation)\" && echo \"- Audio plugin hosting environment for testing\" && echo \"\" && echo \"Current environment limitations:\" && echo \"- No JUCE framework available\" && echo \"- No audio plugin compilation tools\" && echo \"- No plugin host for testing\" && echo \"\" && echo \"Project structure analysis complete.\""
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "juce_plugin_build"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "find . -name \"*.jucer\" -o -name \"CMakeLists.txt\" -o -name \"Makefile\" -o -name \"*.xcodeproj\" | head -10"
