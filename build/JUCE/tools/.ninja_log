@@ -1,8 +1,8 @@
 # ninja log v6
-7	307	1755647950282410888	/home/runner/workspace/build/JUCE/tools/CMakeFiles/cmake.verify_globs	94c2f0f00b4eefd6
-338	7578	1755647950613410606	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_data_structures/juce_data_structures.cpp.o	1d260336462e0296
-309	8752	1755647950584410631	extras/Build/juceaide/CMakeFiles/juceaide.dir/Main.cpp.o	d99162c5e57c97b5
-313	10225	1755647950589410626	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/juce_build_tools/juce_build_tools.cpp.o	482587fde5915def
-326	10540	1755647950601410616	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_events/juce_events.cpp.o	456d52c62b556df5
-332	17848	1755647950607410611	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_core/juce_core.cpp.o	d542b83b8c83e5d2
-321	19522	1755647950596410620	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics.cpp.o	27546116fdfb5558
+6	202	1755648715083760641	/home/runner/workspace/build/JUCE/tools/CMakeFiles/cmake.verify_globs	94c2f0f00b4eefd6
+306	16536	1755648715383760387	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_data_structures/juce_data_structures.cpp.o	1d260336462e0296
+295	21175	1755648715373760395	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_events/juce_events.cpp.o	456d52c62b556df5
+203	21180	1755648715280760474	extras/Build/juceaide/CMakeFiles/juceaide.dir/Main.cpp.o	d99162c5e57c97b5
+205	21297	1755648715283760472	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/juce_build_tools/juce_build_tools.cpp.o	482587fde5915def
+300	32812	1755648715377760392	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_core/juce_core.cpp.o	d542b83b8c83e5d2
+217	33954	1755648715295760461	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics.cpp.o	27546116fdfb5558
