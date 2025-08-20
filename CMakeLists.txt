@@ -18,12 +18,13 @@ if(APPLE)
     set(CMAKE_OSX_ARCHITECTURES "x86_64;arm64" CACHE STRING "Build architectures for Mac")
 endif()
 
-# Disable JUCE extras to avoid build issues
-set(JUCE_BUILD_EXTRAS OFF CACHE BOOL "Build JUCE extras")
-set(JUCE_BUILD_EXAMPLES OFF CACHE BOOL "Build JUCE examples")
+# COMPLETELY disable JUCE tools and examples
+set(JUCE_BUILD_EXTRAS OFF CACHE BOOL "Build JUCE extras" FORCE)
+set(JUCE_BUILD_EXAMPLES OFF CACHE BOOL "Build JUCE examples" FORCE)
+set(JUCE_ENABLE_MODULE_SOURCE_GROUPS OFF CACHE BOOL "Enable module source groups" FORCE)
 
-# Add JUCE framework
-add_subdirectory(JUCE)
+# Add JUCE framework but exclude problematic subdirectories
+add_subdirectory(JUCE EXCLUDE_FROM_ALL)
 
 # Create the audio plugin
 juce_add_plugin(VocalSaturatorPro
@@ -98,13 +99,6 @@ target_include_directories(VocalSaturatorPro
 
 # Mac-specific settings
 if(APPLE)
-    # Set bundle properties for AU and VST3
-    set_target_properties(VocalSaturatorPro PROPERTIES
-        BUNDLE TRUE
-        BUNDLE_EXTENSION "component"
-        MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/JUCE/extras/AudioPluginHost/Source/Info.plist"
-    )
-    
     # Link Mac frameworks
     target_link_libraries(VocalSaturatorPro PRIVATE
         "-framework Accelerate"

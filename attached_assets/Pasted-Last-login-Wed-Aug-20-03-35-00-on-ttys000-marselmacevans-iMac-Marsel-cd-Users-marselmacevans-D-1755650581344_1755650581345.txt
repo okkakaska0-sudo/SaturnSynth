@@ -1,0 +1,84 @@
+Last login: Wed Aug 20 03:35:00 on ttys000
+marselmacevans@iMac-Marsel ~ % cd /Users/marselmacevans/Downloads/SaturnSynth
+marselmacevans@iMac-Marsel SaturnSynth % ./fix_xcode.sh
+🔧 Fixing Xcode and compiler setup...
+=====================================
+1. Checking Xcode Command Line Tools...
+✅ Xcode Command Line Tools found at: /Volumes/Marsel MacEvans 1tb/Xcode/Xcode.app/Contents/Developer
+
+2. Setting Xcode developer directory...
+Password:
+xcode-select: error: invalid developer directory '/Applications/Xcode.app/Contents/Developer'
+✅ Xcode developer directory set
+
+3. Checking compilers...
+✅ C compiler found: /usr/bin/clang
+✅ C++ compiler found: /usr/bin/clang++
+
+4. Accepting Xcode license...
+
+5. Testing compiler...
+✅ Compiler test successful
+
+🎯 Setup complete! Now try building:
+   ./build_mac.sh
+marselmacevans@iMac-Marsel SaturnSynth % ./build_mac.sh
+🎵 Building VocalSaturator Pro for Mac...
+=========================================
+Cleaning previous build...
+Configuring build with CMake...
+-- The C compiler identification is AppleClang 16.0.0.16000026
+-- The CXX compiler identification is AppleClang 16.0.0.16000026
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring juceaide
+CMake Error at JUCE/extras/Build/juceaide/CMakeLists.txt:121 (message):
+  Failed to configure juceaide
+
+  -- The C compiler identification is AppleClang 16.0.0.16000026
+
+  -- The CXX compiler identification is AppleClang 16.0.0.16000026
+
+  CMake Error at CMakeLists.txt:26 (project):
+
+    No CMAKE_C_COMPILER could be found.
+
+
+
+
+
+
+
+  CMake Error at CMakeLists.txt:26 (project):
+
+    No CMAKE_CXX_COMPILER could be found.
+
+
+
+
+
+
+
+  -- Configuring incomplete, errors occurred!
+
+
+
+-- Configuring incomplete, errors occurred!
+❌ CMake configuration failed!
+
+🔧 Try these solutions:
+1. Install Xcode Command Line Tools:
+   xcode-select --install
+2. Reset Xcode developer directory:
+   sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer
+3. Make sure CMake is installed:
+   brew install cmake
+marselmacevans@iMac-Marsel SaturnSynth % 
