@@ -23,7 +23,7 @@ VocalSaturatorProAudioProcessorEditor::VocalSaturatorProAudioProcessorEditor (Vo
     
     // Title label
     titleLabel.setText("VocalSaturator Pro", juce::dontSendNotification);
-    titleLabel.setFont(juce::Font(juce::FontOptions(28.0f, juce::Font::bold)));
+    titleLabel.setFont(juce::Font(28.0f, juce::Font::bold));
     titleLabel.setJustificationType(juce::Justification::centred);
     titleLabel.setColour(juce::Label::textColourId, VocalSaturatorLookAndFeel::goldColour);
     addAndMakeVisible(titleLabel);
@@ -43,7 +43,7 @@ VocalSaturatorProAudioProcessorEditor::VocalSaturatorProAudioProcessorEditor (Vo
     
     // Mode selector
     modeLabel.setText("MODE", juce::dontSendNotification);
-    modeLabel.setFont(juce::Font(juce::FontOptions(12.0f, juce::Font::bold)));
+    modeLabel.setFont(juce::Font(12.0f, juce::Font::bold));
     modeLabel.setJustificationType(juce::Justification::centred);
     modeLabel.setColour(juce::Label::textColourId, VocalSaturatorLookAndFeel::textColour);
     addAndMakeVisible(modeLabel);
@@ -64,7 +64,7 @@ VocalSaturatorProAudioProcessorEditor::VocalSaturatorProAudioProcessorEditor (Vo
     
     // Oversampling selector
     oversamplingLabel.setText("QUALITY", juce::dontSendNotification);
-    oversamplingLabel.setFont(juce::Font(juce::FontOptions(12.0f, juce::Font::bold)));
+    oversamplingLabel.setFont(juce::Font(12.0f, juce::Font::bold));
     oversamplingLabel.setJustificationType(juce::Justification::centred);
     oversamplingLabel.setColour(juce::Label::textColourId, VocalSaturatorLookAndFeel::textColour);
     addAndMakeVisible(oversamplingLabel);
@@ -94,13 +94,13 @@ VocalSaturatorProAudioProcessorEditor::VocalSaturatorProAudioProcessorEditor (Vo
     addAndMakeVisible(*outputMeter);
     
     inputMeterLabel.setText("IN", juce::dontSendNotification);
-    inputMeterLabel.setFont(juce::Font(juce::FontOptions(10.0f, juce::Font::bold)));
+    inputMeterLabel.setFont(juce::Font(10.0f, juce::Font::bold));
     inputMeterLabel.setJustificationType(juce::Justification::centred);
     inputMeterLabel.setColour(juce::Label::textColourId, VocalSaturatorLookAndFeel::textColour);
     addAndMakeVisible(inputMeterLabel);
     
     outputMeterLabel.setText("OUT", juce::dontSendNotification);
-    outputMeterLabel.setFont(juce::Font(juce::FontOptions(10.0f, juce::Font::bold)));
+    outputMeterLabel.setFont(juce::Font(10.0f, juce::Font::bold));
     outputMeterLabel.setJustificationType(juce::Justification::centred);
     outputMeterLabel.setColour(juce::Label::textColourId, VocalSaturatorLookAndFeel::textColour);
     addAndMakeVisible(outputMeterLabel);
@@ -279,7 +279,7 @@ void VocalSaturatorProAudioProcessorEditor::drawLogo(juce::Graphics& g)
     auto logoArea = juce::Rectangle<int>(getWidth() - 150, 10, 140, 25);
     
     g.setColour(VocalSaturatorLookAndFeel::goldColour.withAlpha(0.7f));
-    g.setFont(juce::Font(juce::FontOptions(11.0f, juce::Font::italic)));
+    g.setFont(juce::Font(11.0f, juce::Font::italic));
     g.drawText("AudioDev Studio", logoArea, juce::Justification::centredRight, true);
 }
 
@@ -289,7 +289,7 @@ void VocalSaturatorProAudioProcessorEditor::drawModeDescription(juce::Graphics& 
     auto descArea = juce::Rectangle<int>(20, getHeight() - 50, getWidth() - 40, 35);
     
     g.setColour(VocalSaturatorLookAndFeel::textColour.withAlpha(0.8f));
-    g.setFont(juce::Font(juce::FontOptions(10.0f)));
+    g.setFont(juce::Font(10.0f));
     
     juce::String description = getCurrentModeDescription();
     g.drawText(description, descArea, juce::Justification::centred, true);

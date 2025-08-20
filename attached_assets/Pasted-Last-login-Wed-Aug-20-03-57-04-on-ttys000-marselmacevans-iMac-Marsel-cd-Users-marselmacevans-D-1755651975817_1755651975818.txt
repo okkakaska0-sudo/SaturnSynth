@@ -1,0 +1,101 @@
+Last login: Wed Aug 20 03:57:04 on ttys000
+marselmacevans@iMac-Marsel ~ % cd /Users/marselmacevans/Downloads/SaturnSynth
+./build_simple.sh
+🎵 Building VocalSaturator Pro (Simple Mode)...
+==============================================
+Cleaning previous build...
+Configuring with Unix Makefiles (bypassing Xcode generator)...
+-- The C compiler identification is AppleClang 16.0.0.16000026
+-- The CXX compiler identification is AppleClang 16.0.0.16000026
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring juceaide
+-- Building juceaide
+-- Exporting juceaide
+CMake Warning (dev) at JUCE/extras/Build/CMake/JUCEUtils.cmake:695 (add_custom_command):
+  The following keywords are not supported when using
+  add_custom_command(TARGET): DEPENDS.
+
+  Policy CMP0175 is not set: add_custom_command() rejects invalid arguments.
+  Run "cmake --help-policy CMP0175" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  JUCE/extras/Build/CMake/JUCEUtils.cmake:1328 (_juce_configure_bundle)
+  JUCE/extras/Build/CMake/JUCEUtils.cmake:1472 (_juce_link_plugin_wrapper)
+  JUCE/extras/Build/CMake/JUCEUtils.cmake:2031 (_juce_configure_plugin_targets)
+  CMakeLists.txt:30 (juce_add_plugin)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at JUCE/extras/Build/CMake/JUCEUtils.cmake:695 (add_custom_command):
+  The following keywords are not supported when using
+  add_custom_command(TARGET): DEPENDS.
+
+  Policy CMP0175 is not set: add_custom_command() rejects invalid arguments.
+  Run "cmake --help-policy CMP0175" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  JUCE/extras/Build/CMake/JUCEUtils.cmake:1328 (_juce_configure_bundle)
+  JUCE/extras/Build/CMake/JUCEUtils.cmake:1472 (_juce_link_plugin_wrapper)
+  JUCE/extras/Build/CMake/JUCEUtils.cmake:2031 (_juce_configure_plugin_targets)
+  CMakeLists.txt:30 (juce_add_plugin)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (70.6s)
+-- Generating done (0.1s)
+-- Build files have been written to: /Users/marselmacevans/Downloads/SaturnSynth/build
+Building VocalSaturator Pro...
+[  2%] Building CXX object CMakeFiles/juce_vst3_helper.dir/JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.mm.o
+[  4%] Building CXX object CMakeFiles/VocalSaturatorPro.dir/Source/PluginProcessor.cpp.o
+[  6%] Building CXX object CMakeFiles/VocalSaturatorPro.dir/Source/PluginEditor.cpp.o
+[  8%] Building CXX object CMakeFiles/VocalSaturatorPro.dir/Source/DSP/SaturationProcessor.cpp.o
+[ 10%] Building CXX object CMakeFiles/VocalSaturatorPro.dir/Source/LookAndFeel/LookAndFeel.cpp.o
+/Users/marselmacevans/Downloads/SaturnSynth/Source/PluginEditor.cpp:26:41: error: no member named 'FontOptions' in namespace 'juce'
+   26 |     titleLabel.setFont(juce::Font(juce::FontOptions(28.0f, juce::Font::bold)));
+      |                                   ~~~~~~^
+/Users/marselmacevans/Downloads/SaturnSynth/Source/PluginProcessor.cpp:347:53: warning: implicit conversion changes signedness: 'int' to 'size_t' (aka 'unsigned long') [-Wsign-conversion]
+  347 |         auto* channelData = block.getChannelPointer(channel);
+      |                                   ~~~~~~~~~~~~~~~~~ ^~~~~~~
+/Users/marselmacevans/Downloads/SaturnSynth/Source/PluginEditor.cpp:46:40: error: no member named 'FontOptions' in namespace 'juce'
+   46 |     modeLabel.setFont(juce::Font(juce::FontOptions(12.0f, juce::Font::bold)));
+      |                                  ~~~~~~^
+/Users/marselmacevans/Downloads/SaturnSynth/Source/PluginEditor.cpp:67:48: error: no member named 'FontOptions' in namespace 'juce'
+   67 |     oversamplingLabel.setFont(juce::Font(juce::FontOptions(12.0f, juce::Font::bold)));
+      |                                          ~~~~~~^
+/Users/marselmacevans/Downloads/SaturnSynth/Source/PluginEditor.cpp:97:46: error: no member named 'FontOptions' in namespace 'juce'
+   97 |     inputMeterLabel.setFont(juce::Font(juce::FontOptions(10.0f, juce::Font::bold)));
+      |                                        ~~~~~~^
+/Users/marselmacevans/Downloads/SaturnSynth/Source/PluginEditor.cpp:103:47: error: no member named 'FontOptions' in namespace 'juce'
+  103 |     outputMeterLabel.setFont(juce::Font(juce::FontOptions(10.0f, juce::Font::bold)));
+      |                                         ~~~~~~^
+/Users/marselmacevans/Downloads/SaturnSynth/Source/PluginEditor.cpp:282:32: error: no member named 'FontOptions' in namespace 'juce'
+  282 |     g.setFont(juce::Font(juce::FontOptions(11.0f, juce::Font::italic)));
+      |                          ~~~~~~^
+/Users/marselmacevans/Downloads/SaturnSynth/Source/PluginEditor.cpp:292:32: error: no member named 'FontOptions' in namespace 'juce'
+  292 |     g.setFont(juce::Font(juce::FontOptions(10.0f)));
+      |                          ~~~~~~^
+7 errors generated.
+make[2]: *** [CMakeFiles/VocalSaturatorPro.dir/Source/PluginEditor.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+1 warning generated.
+/Users/marselmacevans/Downloads/SaturnSynth/Source/PluginProcessor.cpp:347:53: warning: implicit conversion changes signedness: 'int' to 'size_t' (aka 'unsigned long') [-Wsign-conversion]
+  347 |         auto* channelData = block.getChannelPointer(channel);
+      |                                   ~~~~~~~~~~~~~~~~~ ^~~~~~~
+1 warning generated.
+make[1]: *** [CMakeFiles/VocalSaturatorPro.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+[ 12%] Linking CXX executable juce_vst3_helper
+[ 12%] Built target juce_vst3_helper
+make: *** [all] Error 2
+❌ Build failed!
+marselmacevans@iMac-Marsel SaturnSynth % 
